@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automóviles de Lujo - Exhibición y Prestaciones</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+        :root {
+            --color-principal: #a67c00; 
+            --color-secundario: #f4f4f4; 
+            --color-acento: #cc0000; 
+            --color-texto: #1c1c1c; 
+        }
+
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif; 
+            color: var(--color-texto);
+        }
+
+        
+        body {
+            line-height: 1.6;
+            background-color: var(--color-secundario);
+        }
+
+        
+        h1 {
+            font-size: 2.8em;
+            color: white;
+            padding: 10px 0;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            color: var(--color-acento);
+            border-bottom: 3px solid var(--color-principal);
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            font-size: 2em;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--color-principal);
+            font-size: 1.5em;
+            margin-top: 15px;
+        }
+
+       
+        .nav-bar {
+            background-color: var(--color-texto);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            padding: 5px 15px;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 3px;
+        }
+
+        .nav-list a:hover {
+            color: var(--color-texto);
+            background-color: var(--color-principal);
+            border-radius: 5px;
+        }
+
+       
+        main {
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        
+        .parrafo-principal {
+            font-size: 1.15em;
+            font-weight: 400;
+            color: var(--color-texto);
+            margin-bottom: 20px;
+        }
+
+        .parrafo-destacado {
+            font-style: italic;
+            color: var(--color-acento);
+            font-size: 1.3em;
+            background-color: #ffe0e0; 
+            padding: 15px;
+            border-left: 6px solid var(--color-acento);
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+            max-width: 100%;
+            height: 450px;
+            margin-bottom: 40px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            z-index: 50;
+            font-size: 1.8em;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(var(--color-principal), 0.8);
+        }
+
+        .prev { left: 15px; }
+        .next { right: 15px; }
+
+
+       
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.08);
+        }
+
+        
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .info-card {
+            flex: 1 1 300px; 
+            padding: 25px;
+            border-radius: 10px;
+            background-color: #fff;
+            border: 3px solid var(--color-principal);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            min-width: 250px;
+            transition: transform 0.3s;
+        }
+       
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-card h4 {
+            color: var(--color-acento);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-transform: uppercase;
+        }
+
+        
+        ul.requisitos-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul.requisitos-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--color-secundario);
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        ul.requisitos-list li::before {
+            content: "🏎️"; 
+            margin-right: 15px;
+        }
+
+        
+        a {
+            color: var(--color-principal);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: var(--color-acento);
+        }
+
+        
+        footer {
+            background-color: var(--color-texto);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 1em;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: white;
+        }
+
+        footer a {
+            color: var(--color-principal);
+            margin: 0 15px;
+            text-decoration: none;
+        }
+       
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+           
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .nav-list a {
+                display: block;
+                text-align: center;
+            }
+
+            .cards-container {
+                flex-direction: column;
+            }
+
+            .carousel-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header style="background-color: var(--color-texto); text-align: center; padding: 20px 0;">
+        <h1>LUJO Y PRESTIGIO 💎</h1>
+        <h3>La máxima expresión de la ingeniería automotriz</h3>
+    </header>
+
+    <nav class="nav-bar">
+        <ul class="nav-list">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#galeria">Modelos</a></li>
+            <li><a href="#prestaciones">Prestaciones</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h2>✨ Descubre la Excelencia Automotriz</h2>
+           
+            <p class="parrafo-principal">
+                Un automóvil de lujo es más que un medio de transporte; es una obra de arte, un símbolo de estatus y la culminación de la tecnología. Cada detalle, desde el motor hasta los acabados interiores, está diseñado para ofrecer una experiencia de conducción incomparable.
+            </p>
+
+            <h3>Exhibición Destacada</h3>
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="https://picsum.photos/id/1016/900/450" alt="Coche Deportivo Rojo">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://picsum.photos/id/1031/900/450" alt="Interior de Coche de Lujo">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://picsum.photos/id/21/900/450" alt="Coche Clásico Elegante">
+                    </div>
+                </div>
+                <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+
+            <p class="parrafo-destacado">
+                La artesanía y la innovación se unen para crear máquinas que definen el futuro del transporte de alta gama.
+            </p>
+        </section>
+
+        <hr>
+
+        <section id="galeria">
+            <h2>📸 Galería de Modelos Exclusivos</h2>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/id/10/400/250" alt="Coche de ciudad elegante">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/id/111/400/250" alt="Cabriolet de lujo">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/id/1028/400/250" alt="Coche en carretera nevada">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/id/1045/400/250" alt="Faro de coche moderno">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/id/1070/400/250" alt="Detalle de rueda y freno">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/id/1073/400/250" alt="Sedán de alta gama">
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="prestaciones">
+            <h2>⚙️ Prestaciones y Características</h2>
+
+            <h3>Pilares del Lujo Automotriz</h3>
+            <div class="cards-container">
+                <div class="info-card">
+                    <h4>Rendimiento</h4>
+                    <p>Motores de alta cilindrada y tecnologías híbridas/eléctricas de vanguardia para una aceleración superior.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Confort</h4>
+                    <p>Asientos de cuero cosidos a mano, aislamiento acústico y sistemas de climatización zonificados.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Tecnología</h4>
+                    <p>Asistencia al conductor (ADAS), infoentretenimiento avanzado y conectividad total.</p>
+                </div>
+            </div>
+
+            <h3>Detalles Exclusivos de la Gama Alta:</h3>
+            <ul class="requisitos-list">
+                <li>Materiales interiores como fibra de carbono, maderas nobles y metales pulidos.</li>
+                <li>Sistemas de sonido de alta fidelidad diseñados por especialistas.</li>
+                <li>Personalización a medida del cliente (Bespoke), desde el color hasta el grabado.</li>
+                <li>Suspensión adaptativa que garantiza la máxima suavidad en cualquier superficie.</li>
+            </ul>
+
+            <p style="margin-top: 20px;">
+                Para explorar modelos y configuraciones, visita nuestra página de la marca asociada:
+                <a href="https://www.rolls-roycemotorcars.com/" target="_blank">Visitar Rolls-Royce (Ejemplo de Link Externo)</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2025 Automóviles de Lujo | Todos los derechos reservados.
+            <br>
+            Contacto: ventas@luxurymotors.com | Síguenos en:
+            <a href="https://twitter.com" target="_blank">Twitter 🕊️</a> |
+            <a href="https://instagram.com" target="_blank">Instagram 📸</a>
+        </p>
+    </footer>
+
+    <script>
+        
+        const track = document.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        
+        let slideWidth = track.clientWidth / slides.length;
+        let slideIndex = 0;
+
+        
+        const setSlidePosition = () => {
+             
+            const currentSlideWidth = slides[0].getBoundingClientRect().width;
+            track.style.transform = 'translateX(-' + (slideIndex * currentSlideWidth) + 'px)';
+        };
+
+        
+        const moveSlide = (step) => {
+            slideIndex += step;
+
+            if (slideIndex < 0) {
+                slideIndex = slides.length - 1;
+            } else if (slideIndex >= slides.length) {
+                slideIndex = 0;
+            }
+
+            setSlidePosition();
+        };
+       
+        
+        window.addEventListener('resize', setSlidePosition);
+        document.addEventListener('DOMContentLoaded', setSlidePosition);
+
+
+       
+        setInterval(() => {
+            moveSlide(1);
+        }, 5000); 
+
+        
+        window.moveSlide = moveSlide;
+    </script>
+
+</body>
+</html>
